@@ -10,27 +10,28 @@ sudo apt-get install -y libprotobuf-dev libleveldb-dev libsnappy-dev libhdf5-ser
 sudo apt-get install -y python3-dev
 sudo apt-get install -y python3-numpy python3-scipy
 ```
-В данном руководстве я расскажу как поставить caffe на CPU. Если у вас есть видиокарта NVIDIA то воспользуйтесь этим руководством:
+В данном руководстве я расскажу как поставить caffe на CPU. Если у вас есть видеокарта NVIDIA, то воспользуйтесь этим руководством:
  
 https://github.com/BVLC/caffe/wiki/Ubuntu-16.04-Installation-Guide#the-gpu-support-prerequisites.
 
-Cкачать caffe можно по этой ссылке 
+Cкачать caffe можно по этой ссылке:
 
 https://github.com/BVLC/caffe/archive/rc5.zip
 
-Затем распакуйте архив или перейдите в папку если вы клонировали репозиторий и откройте там консоль.
+Затем распакуйте архив или перейдите в папку, если вы клонировали репозиторий и откройте там консоль.
 
-Выполните команду
+Выполните команды:
 
 `cd python`
 `for req in $(cat requirements.txt); do pip install $req; done`
 
-или 
+или eсли вы устанавливаете для python3 и у вас по умолчанию в системе python2.
 
 `cd python`
 `for req in $(cat requirements.txt); do pip3 install $req; done`
 
-Если вы устанавливаете для python3 и у вас по умолчанию в системе python2
+
+>_________________________________________________________________________________________________________
 
 ### ****Внимание!****
 
@@ -39,7 +40,7 @@ https://github.com/BVLC/caffe/archive/rc5.zip
 ``"Can't create weekday with n == 0" caffe``
 >_________________________________________________________________________________________________________
 
-Выполните следующую команду
+Затем вернитесь в каталог caffe-master b выполните следующую команду
 
 ```cp Makefile.config.example Makefile.config```
 
@@ -71,11 +72,11 @@ https://github.com/BVLC/caffe/archive/rc5.zip
 
 `pip3 install numpy`
 
-Вы увидите в консоли следующую строку где будет указан путь до вашего пакета numpy
+Вы увидите в консоли следующую строку, где будет указан путь до вашего пакета numpy
 
 `Requirement already satisfied: numpy in /home/anton/.local/lib/python3.5/site-packages`
 
-Снова пройдите вниз по файл и найдите следующие строки. Они должны выглядеть примерно таким образом
+Снова пройдите вниз по файлу и найдите следующие строки. Они должны выглядеть примерно таким образом
 
 > WITH_PYTHON_LAYER := 1
 
@@ -87,7 +88,7 @@ https://github.com/BVLC/caffe/archive/rc5.zip
 
 ``sudo ln -s /usr/lib/x86_64-linux-gnu/libboost_python-py35.so /usr/lib/x86_64-linux-gnu/libboost_python3.so``
 
-Она выполняется для того что бы избежать следующей ошибки
+Она выполняется для того, что бы избежать следующей ошибки:
 
 > ImportError: ../python/caffe/_caffe.so: undefined symbol: _ZN5boost6python6detail11init_moduleER11PyModuleDefPFvvE
 
