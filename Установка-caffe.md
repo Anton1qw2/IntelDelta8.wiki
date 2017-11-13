@@ -112,6 +112,7 @@ set(${CMAKE_CXX_FLAGS} "-D_FORCE_INLINES ${CMAKE_CXX_FLAGS}")
 После выполните блок команд
 
 ```
+make clean - не обязательная команда но лучше перестраховаться)
 make all
 make test
 make runtest
@@ -120,4 +121,52 @@ make distribute
 ```
 Что бы заставить python работать с caffe нужно выполнить следующую команду
 
+`export PYTHONPATH=/path/to/caffe-master/python:$PYTHONPATH`
+
+Для того что бы использовать некоторые библиотеки нужно сделать что ты бы они были доступны из пути /usr/bin или /usr/lib или /usr/include.
+
+Для того что бы получить сами бинарные файлы нужно перейти в скаченную папку с caffe и выполнить следующие команды
+````
+cd scripts
+./download_model_binary.py ../models/bvlc_alexnet/
+./download_model_binary.py ../models/bvlc_googlenet/
+./download_model_binary.py ../models/bvlc_reference_caffenet/
+./download_model_binary.py ../models/bvlc_reference_rcnn_ilsvrc13/
+./download_model_binary.py ../models/finetune_flickr_style/
+````
+Затем выполните команду 
+
+`sudo cp /путь/к/caffe-master/models /usr/lib -recursive`
+
+вместо usr/bin может быть /usr/lib или /usr/include.
+
+Затем выполните команды 
+
+Для python2
+
+``
+python2 -m pip install ipykernel
+python2 -m ipykernel install --user
+``
+Для python3
+
+``
+python3 -m pip install ipykernel
+python3 -m ipykernel install --user
+``
+Все готово!
+
+Во время команды make all может возникнуть ошибка связанная с gflag. Можно попробовать её исправить измени файл common.hpp который находится в /caffe-master/include/caffe/common.hpp и отредактировать следующие строки:
+
+````
+ifndef GFLAGS_GFLAGS_H_
+namespace gflags = google
+endif  GFLAGS_GFLAGS_H_
+````
+
+````
+//ifndef GFLAGS_GFLAGS_H_
+namespace gflags = google
+//endif  GFLAGS_GFLAGS_H_
+````
 
