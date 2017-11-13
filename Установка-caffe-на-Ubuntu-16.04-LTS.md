@@ -145,16 +145,16 @@ cd scripts
 
 Для python2
 
-``
+````
 python2 -m pip install ipykernel
 python2 -m ipykernel install --user
-``
+````
 Для python3
 
-``
+````
 python3 -m pip install ipykernel
 python3 -m ipykernel install --user
-``
+````
 Все готово!
 
 # Возможные ошибки
