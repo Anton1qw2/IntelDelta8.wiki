@@ -44,7 +44,7 @@ https://github.com/BVLC/caffe/archive/rc5.zip
 
 ```cp Makefile.config.example Makefile.config```
 
-Выполнив данную команду вы создали конфигурационный файл (Makefile.config) из примера (Makefile.config.example) который был дан в репозитории, теперь нужно его настроить. Для этого откройте файл Makefile.config в текстовом редакторе.
+Выполнив данную команду вы создали конфигурационный файл (Makefile.config) из примера, (Makefile.config.example) который был дан в репозитории, теперь нужно его настроить. Для этого откройте файл Makefile.config в текстовом редакторе.
 
 В первую очередь нужно расскоментировать строку:
 
