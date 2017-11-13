@@ -157,6 +157,8 @@ python3 -m ipykernel install --user
 ``
 Все готово!
 
+# Возможные ошибки
+
 Во время команды make all может возникнуть ошибка связанная с gflag. Можно попробовать её исправить измени файл common.hpp который находится в /caffe-master/include/caffe/common.hpp и отредактировать следующие строки:
 
 ````
@@ -171,3 +173,6 @@ namespace gflags = google
 //endif  GFLAGS_GFLAGS_H_
 ````
 
+Если возникли какие то ещё ошибки, воспользуйтесь руководством по ссылке:
+
+https://github.com/BVLC/caffe/wiki/Ubuntu-16.04-Installation-Guide
