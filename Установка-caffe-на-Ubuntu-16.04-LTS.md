@@ -22,13 +22,17 @@ https://github.com/BVLC/caffe/archive/rc5.zip
 
 Выполните команды:
 
-`cd python`
-`for req in $(cat requirements.txt); do pip install $req; done`
+```
+cd python
+for req in $(cat requirements.txt); do pip install $req; done
+```
 
 или eсли вы устанавливаете для python3 и у вас по умолчанию в системе python2.
 
-`cd python`
-`for req in $(cat requirements.txt); do pip3 install $req; done`
+```
+cd python
+for req in $(cat requirements.txt); do pip3 install $req; done
+```
 
 
 >_________________________________________________________________________________________________________
